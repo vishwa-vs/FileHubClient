@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Data List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px 30px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .current-path {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            flex-wrap: wrap;
+            min-height: 50px;
+        }
+
+        .path-separator {
+            margin: 0 10px;
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .path-item {
+            cursor: pointer;
+            transition: opacity 0.2s;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .path-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .path-item.current {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .list-container {
+            padding: 25px 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .list-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .item-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+            background: #6a11cb;
+            font-size: 1.3rem;
+        }
+
+        .item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .item-actions {
+            position: relative;
+            margin-left: auto;
+        }
+
+        .three-dots {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .three-dots:hover {
+            background-color: #f0f0f0;
+        }
+
+        .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #777;
+            margin: 1.5px;
+        }
+
+        .menu {
+            position: absolute;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            width: 200px;
+            z-index: 10;
+            display: none;
+            overflow: hidden;
+        }
+
+        .menu.bottom {
+            top: 100%;
+            bottom: auto;
+        }
+
+        .menu.top {
+            bottom: 100%;
+            top: auto;
+        }
+
+        .menu-item {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:hover {
+            background-color: #f5f7fa;
+        }
+
+        .menu-item i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .menu-item.disabled {
+            color: #999;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .menu-item.disabled i {
+            color: #999;
+        }
+        .menu-item.delete {
+            color: #e74c3c;
+        }
+
+        .menu-item.delete i {
+            color: #e74c3c;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            z-index: 5;
+            display: none;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #2ecc71;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 20;
+            font-size: 1rem;
+            max-width: 400px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: #777;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        .rename-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 30;
+            display: none;
+            width: 400px;
+        }
+        .rename-modal h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 1.3rem;
+        }
+        .rename-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+        .rename-input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        .rename-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        .rename-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .rename-confirm {
+            background: #6a11cb;
+            color: white;
+        }
+        .rename-confirm:hover {
+            background: #5a0db5;
+        }
+        .rename-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .rename-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* File Viewer Modal */
+        .file-viewer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .file-viewer-content {
+            width: 95%;
+            height: 95%;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .file-viewer-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-viewer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .file-viewer-close {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .file-viewer-close:hover {
+            background: #c0392b;
+        }
+
+        .file-viewer-body {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .file-viewer-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-viewer-unsupported {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+
+        .file-viewer-unsupported i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        /* Logout Button Styles */
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn i {
+            font-size: 1rem;
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                width: 98%;
+                max-width: 1400px;
+            }
+
+            .list-item {
+                padding: 20px 25px;
+            }
+
+            .item-content {
+                margin-right: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                width: 100%;
+                border-radius: 8px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .current-path {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+
+            .list-container {
+                padding: 15px 20px;
+            }
+
+            .list-item {
+                padding: 15px;
+                min-height: 70px;
+            }
+
+            .item-icon {
+                width: 45px;
+                height: 45px;
+                margin-right: 15px;
+            }
+
+            .file-viewer-content {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+
+            .logout-container {
+                position: static;
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .logout-btn {
+                display: inline-flex;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logout-container">
+            <form action="/logout" method="post">
+                <button type="submit" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+        <h1>Dynamic Data List</h1>
+        <p class="subtitle">Click the 3-dot menu to see available actions</p>
+        <div class="current-path" id="currentPath">
+            <!-- Dynamic path will be inserted here -->
+        </div>
+    </header>
+
+    <div class="list-container" id="listContainer">
+        <!-- Dynamic content will be inserted here -->
+    </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="notification" id="notification"></div>
+
+<!-- Rename Modal -->
+<div class="rename-modal" id="renameModal">
+    <h3>Rename</h3>
+    <input type="text" class="rename-input" id="renameInput" placeholder="Enter new name">
+    <div class="rename-buttons">
+        <button class="rename-btn rename-cancel" id="renameCancel">Cancel</button>
+        <button class="rename-btn rename-confirm" id="renameConfirm">Rename</button>
+    </div>
+</div>
+
+<!-- File Viewer Modal -->
+<div class="file-viewer-modal" id="fileViewerModal">
+    <div class="file-viewer-content">
+        <div class="file-viewer-header">
+            <div class="file-viewer-title" id="fileViewerTitle">File Viewer</div>
+            <button class="file-viewer-close" id="fileViewerClose">✕</button>
+        </div>
+        <div class="file-viewer-body" id="fileViewerBody">
+            <!-- Content will be dynamically inserted -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Application state
+    const appState = {
+        fileList: [],
+        currentPath: [{ name: "Home", id: "home", path: "" }],
+        clipboard: {
+            sourcePath: "",
+            isActive: false,
+            actionType: "" // 'copy' or 'move'
+        },
+        renameItem: null
+    };
+
+    // DOM Elements
+    const domElements = {
+        currentPath: document.getElementById('currentPath'),
+        listContainer: document.getElementById('listContainer'),
+        overlay: document.getElementById('overlay'),
+        notification: document.getElementById('notification'),
+        renameModal: document.getElementById('renameModal'),
+        renameInput: document.getElementById('renameInput'),
+        renameCancel: document.getElementById('renameCancel'),
+        renameConfirm: document.getElementById('renameConfirm'),
+        fileViewerModal: document.getElementById('fileViewerModal'),
+        fileViewerTitle: document.getElementById('fileViewerTitle'),
+        fileViewerBody: document.getElementById('fileViewerBody'),
+        fileViewerClose: document.getElementById('fileViewerClose')
+    };
+
+    // API endpoints
+    const apiEndpoints = {
+        baseUrl: "http://192.168.36.85:8082",
+        listFiles: "/file/listfile",
+        copyFile: "/file/copyfile",
+        moveFile: "/file/movefile",
+        renameFile: "/file/renamefile",
+        viewFile: "/file/viewfile",
+        downloadFile: "/file/downloadfile"
+    };
+
+    // File type mappings for iframe viewing
+    const viewableFileTypes = {
+        'pdf': 'application/pdf',
+        'txt': 'text/plain',
+        'html': 'text/html',
+        'htm': 'text/html',
+        'xml': 'application/xml',
+        'json': 'application/json',
+        'csv': 'text/csv'
+    };
+
+    const imageFileTypes = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp'];
+    const textFileTypes = ['txt', 'md', 'js', 'css', 'html', 'htm', 'xml', 'json', 'csv', 'java', 'py', 'cpp', 'c', 'php'];
+
+    // Initialize application
+    document.addEventListener("DOMContentLoaded", initializeApp);
+
+    /**
+     * Initialize the application
+     */
+    async function initializeApp() {
+        await loadInitialData();
+        setupEventListeners();
+    }
+
+    /**
+     * Load initial data for the application
+     */
+    async function loadInitialData() {
+        try {
+            const url = `${apiEndpoints.listFiles}?path=initial`;
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            appState.fileList = data.data;
+
+            renderCurrentPath();
+            renderFileList();
+
+        } catch (error) {
+            console.error("Error fetching file list:", error);
+            showNotification("Error loading files");
+        }
+    }
+
+    /**
+     * Set up event listeners for the application
+     */
+    function setupEventListeners() {
+        // Rename modal event listeners
+        domElements.renameConfirm.addEventListener('click', handleRenameConfirm);
+        domElements.renameCancel.addEventListener('click', handleRenameCancel);
+        domElements.renameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleRenameConfirm();
+        });
+
+        // File viewer event listeners
+        domElements.fileViewerClose.addEventListener('click', closeFileViewer);
+
+        // Close menu when clicking outside
+        domElements.overlay.addEventListener('click', function() {
+            closeAllMenus();
+            closeFileViewer();
+        });
+
+        // Close menu when scrolling
+        window.addEventListener('scroll', closeAllMenus);
+
+        // Close file viewer with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFileViewer();
+            }
+        });
+    }
+
+    /**
+     * Render the current path navigation
+     */
+    function renderCurrentPath() {
+        const pathElements = appState.currentPath.map((item, index) => {
+            const isCurrent = index === appState.currentPath.length - 1;
+
+            return `
+                <span class="path-item ${isCurrent ? 'current' : ''}"
+                      data-index="${index}">
+                    ${item.name}
+                </span>
+                ${index < appState.currentPath.length - 1 ? '<span class="path-separator">/</span>' : ''}
+            `;
+        }).join('');
+
+        domElements.currentPath.innerHTML = pathElements;
+
+        // Add event listeners to path items
+        document.querySelectorAll('.path-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                navigateToPath(index);
+            });
+        });
+    }
+
+    /**
+     * Render the file list
+     */
+    function renderFileList() {
+        if (appState.fileList.length === 0) {
+            domElements.listContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>No items found</h3>
+                    <p>Add some items to see them listed here</p>
+                </div>
+            `;
+            return;
+        }
+
+        const fileListHTML = appState.fileList.map(item => createFileListItemHTML(item)).join('');
+        domElements.listContainer.innerHTML = fileListHTML;
+
+        setupFileListEventListeners();
+    }
+
+    /**
+     * Create HTML for a file list item
+     */
+    function createFileListItemHTML(item) {
+        const isFile = item.file;
+        const icon = isFile ? "📝" : "📁";
+        const clickHandler = isFile ?
+            `openFile('${item.id}')` :
+            `navigateToFolder('${item.id}')`;
+
+        const menuItems = isFile ?
+            createFileMenuItems(item.id) :
+            createFolderMenuItems(item.id);
+
+        return `
+            <div class="list-item" data-id="${item.id}">
+                <div class="item-icon" onclick="${clickHandler}">
+                    ${icon}
+                </div>
+                <div class="item-content" onclick="${clickHandler}">
+                    <div class="item-title">${item.fileName}</div>
+                    <div class="item-subtitle">${item.fileSize || 'Folder'}</div>
+                </div>
+                <div class="item-actions">
+                    <div class="three-dots" data-id="${item.id}">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="menu" id="menu-${item.id}">
+                        ${menuItems}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    /**
+     * Create menu items for a file
+     */
+    function createFileMenuItems(itemId) {
+        return `
+            <div class="menu-item" data-action="open" data-id="${itemId}">
+                <i class="fas fa-open"></i> Open
+            </div>
+            <div class="menu-item" data-action="download" data-id="${itemId}">
+                <i class="fas fa-download"></i> Download
+            </div>
+            <div class="menu-item" data-action="copy" data-id="${itemId}">
+                <i class="fas fa-copy"></i> Copy
+            </div>
+            <div class="menu-item" data-action="move" data-id="${itemId}">
+                <i class="fas fa-folder"></i> Move
+            </div>
+            <div class="menu-item" data-action="rename" data-id="${itemId}">
+                <i class="fas fa-edit"></i> Rename
+            </div>
+            <div class="menu-item delete" data-action="delete" data-id="${itemId}">
+                <i class="fas fa-trash"></i> Delete
+            </div>
+        `;
+    }
+
+    /**
+     * Create menu items for a folder
+     */
+    function createFolderMenuItems(itemId) {
+        const pasteOption = appState.clipboard.isActive ? `
+            <div class="menu-item" data-action="paste" data-id="${itemId}">
+                <i class="fas fa-paste"></i> Paste
+            </div>
+        ` : '';
+
+        return `
+            <div class="menu-item" data-action="open" data-id="${itemId}">
+                <i class="fas fa-folder-open"></i> Open
+            </div>
+            <div class="menu-item" data-action="copy" data-id="${itemId}">
+                <i class="fas fa-copy"></i> Copy
+            </div>
+            <div class="menu-item" data-action="move" data-id="${itemId}">
+                <i class="fas fa-folder"></i> Move
+            </div>
+            ${pasteOption}
+            <div class="menu-item" data-action="rename" data-id="${itemId}">
+                <i class="fas fa-edit"></i> Rename
+            </div>
+            <div class="menu-item delete" data-action="delete" data-id="${itemId}">
+                <i class="fas fa-trash"></i> Delete
+            </div>
+        `;
+    }
+
+    /**
+     * Set up event listeners for file list items
+     */
+    function setupFileListEventListeners() {
+        // Add event listeners to 3-dot buttons
+        document.querySelectorAll('.three-dots').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const itemId = this.getAttribute('data-id');
+                toggleMenu(itemId);
+            });
+        });
+
+        // Add event listeners to menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const action = this.getAttribute('data-action');
+                const itemId = this.getAttribute('data-id');
+                handleMenuAction(action, itemId);
+            });
+        });
+    }
+
+    /**
+     * Toggle the menu for a specific item
+     */
+    function toggleMenu(itemId) {
+        const menu = document.getElementById(`menu-${itemId}`);
+        const button = document.querySelector(`.three-dots[data-id="${itemId}"]`);
+
+        // Close any open menus
+        closeAllMenus();
+
+        // Position and show the menu
+        positionMenu(button, menu);
+        menu.style.display = 'block';
+        domElements.overlay.style.display = 'block';
+    }
+
+    /**
+     * Position the menu based on available space
+     */
+    function positionMenu(button, menu) {
+        const buttonRect = button.getBoundingClientRect();
+        const menuHeight = 250;
+        const viewportHeight = window.innerHeight;
+
+        // Check if there's enough space below the button
+        const spaceBelow = viewportHeight - buttonRect.bottom;
+
+        if (spaceBelow < menuHeight && buttonRect.top > menuHeight) {
+            // Not enough space below, but enough space above - open upwards
+            menu.classList.remove('bottom');
+            menu.classList.add('top');
+        } else {
+            // Enough space below - open downwards (default)
+            menu.classList.remove('top');
+            menu.classList.add('bottom');
+        }
+    }
+
+    /**
+     * Close all open menus
+     */
+    function closeAllMenus() {
+        document.querySelectorAll('.menu').forEach(menu => {
+            menu.style.display = 'none';
+        });
+        domElements.overlay.style.display = 'none';
+    }
+
+    /**
+     * Close file viewer
+     */
+    function closeFileViewer() {
+        domElements.fileViewerModal.style.display = 'none';
+        domElements.overlay.style.display = 'none';
+        // Clear iframe content
+        domElements.fileViewerBody.innerHTML = '';
+    }
+
+    /**
+     * Navigate to a specific path in the breadcrumb
+     */
+    function navigateToPath(index) {
+        if (index < appState.currentPath.length - 1) {
+            // Navigate back to the clicked path level
+            appState.currentPath = appState.currentPath.slice(0, index + 1);
+            renderCurrentPath();
+            loadFilesForCurrentPath();
+            showNotification(`Navigated to ${appState.currentPath[appState.currentPath.length - 1].name}`);
+        }
+    }
+
+    /**
+     * Load files for the current path
+     */
+    async function loadFilesForCurrentPath() {
+        const currentPath = appState.currentPath[appState.currentPath.length - 1].path;
+        const url = `${apiEndpoints.listFiles}?path=${encodeURIComponent(currentPath)}`;
+
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            appState.fileList = data.data;
+            renderFileList();
+
+        } catch (error) {
+            console.error("Error fetching file list:", error);
+            showNotification("Error loading directory contents");
+        }
+    }
+
+    /**
+     * Navigate to a folder
+     */
+    function navigateToFolder(itemId) {
+        const item = appState.fileList.find(i => i.id == itemId);
+        if (!item.file) {
+            appState.currentPath.push({
+                name: item.fileName,
+                id: item.fileName.toLowerCase().replace(/\s+/g, '-'),
+                path: item.filePath
+            });
+
+            renderCurrentPath();
+            loadFilesForCurrentPath();
+            showNotification(`Opened folder: ${item.fileName}`);
+        }
+    }
+
+    /**
+     * Open a file in the browser using iframe to mask URL
+     */
+    function openFile(itemId) {
+        const item = appState.fileList.find(i => i.id == itemId);
+        if (item.file) {
+            const fileExtension = getFileExtension(item.fileName).toLowerCase();
+
+            // Show file in modal iframe to mask the URL
+            showFileInModal(item.fileName, item.filePath, fileExtension);
+            showNotification(`Opening "${item.fileName}"...`);
+        }
+    }
+
+    /**
+     * Get file extension
+     */
+    function getFileExtension(filename) {
+        return filename.slice((filename.lastIndexOf('.') - 1 >>> 0) + 2);
+    }
+
+    /**
+     * Show file in modal iframe
+     */
+    function showFileInModal(fileName, filePath, fileExtension) {
+        // Set modal title
+        domElements.fileViewerTitle.textContent = fileName;
+
+        // Clear previous content
+        domElements.fileViewerBody.innerHTML = '';
+
+        // Create iframe for viewing
+        const iframe = document.createElement('iframe');
+        iframe.className = 'file-viewer-iframe';
+
+        // Build the URL but it won't be visible to users
+        const fileUrl = `${apiEndpoints.baseUrl}${apiEndpoints.viewFile}?path=${encodeURIComponent(filePath)}`;
+        iframe.src = fileUrl;
+
+        domElements.fileViewerBody.appendChild(iframe);
+
+        // Show modal
+        domElements.fileViewerModal.style.display = 'flex';
+        domElements.overlay.style.display = 'block';
+    }
+
+    /**
+     * Handle menu actions
+     */
+    function handleMenuAction(action, itemId) {
+        const item = appState.fileList.find(i => i.id == itemId);
+        let message = '';
+
+        switch(action) {
+            case 'open':
+                if (!item.file) {
+                    navigateToFolder(itemId);
+                } else {
+                    openFile(itemId);
+                    message = `Opening "${item.fileName}"...`;
+                }
+                break;
+            case 'download':
+                downloadFile(item.filePath, item.fileName);
+                message = `Downloading "${item.fileName}"...`;
+                break;
+            case 'copy':
+                setClipboard(item.filePath, 'copy');
+                message = `Copied "${item.fileName}" - ready to paste in a folder`;
+                renderFileList(); // Refresh to show paste options
+                break;
+            case 'move':
+                setClipboard(item.filePath, 'move');
+                message = `Ready to move "${item.fileName}" - select destination folder and paste`;
+                renderFileList(); // Refresh to show paste options
+                break;
+            case 'paste':
+                if (appState.clipboard.isActive && !item.file) {
+                    handlePasteAction(item.filePath);
+                }
+                break;
+            case 'rename':
+                showRenameModal(item);
+                break;
+            case 'delete':
+                message = `Deleted "${item.fileName}"`;
+                // Remove from data array
+                const index = appState.fileList.findIndex(i => i.id == itemId);
+                if (index !== -1) {
+                    appState.fileList.splice(index, 1);
+                    renderFileList();
+                }
+                break;
+        }
+
+        if (message) {
+            showNotification(message);
+        }
+
+        closeAllMenus();
+    }
+
+    /**
+     * Set clipboard state for copy/move operations
+     */
+    function setClipboard(sourcePath, actionType) {
+        appState.clipboard.sourcePath = sourcePath;
+        appState.clipboard.isActive = true;
+        appState.clipboard.actionType = actionType;
+    }
+
+    /**
+     * Clear clipboard state
+     */
+    function clearClipboard() {
+        appState.clipboard.sourcePath = "";
+        appState.clipboard.isActive = false;
+        appState.clipboard.actionType = "";
+    }
+
+    /**
+     * Handle paste action
+     */
+    function handlePasteAction(destinationPath) {
+        const sourceFileName = appState.clipboard.sourcePath.split('/').pop();
+        const destinationFolderName = destinationPath.split('/').pop() || "Root";
+
+        if (appState.clipboard.actionType === 'copy') {
+            showNotification(`Pasting "${sourceFileName}" to "${destinationFolderName}" folder`);
+            copyFile(appState.clipboard.sourcePath, destinationPath);
+        } else if (appState.clipboard.actionType === 'move') {
+            showNotification(`Moving "${sourceFileName}" to "${destinationFolderName}" folder`);
+            moveFile(appState.clipboard.sourcePath, destinationPath);
+        }
+
+        clearClipboard();
+        renderFileList(); // Refresh to hide paste options
+    }
+
+    /**
+     * Copy a file
+     */
+    async function copyFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.copyFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Copy response:", data);
+            showNotification("File copied successfully!");
+
+        } catch (error) {
+            console.error("Error copying file:", error);
+            showNotification("Error copying file");
+        }
+    }
+
+    /**
+     * Move a file
+     */
+    async function moveFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.moveFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Move response:", data);
+            showNotification("File moved successfully!");
+
+            // Refresh the list after successful move
+            loadFilesForCurrentPath();
+
+        } catch (error) {
+            console.error("Error moving file:", error);
+            showNotification("Error moving file");
+        }
+    }
+
+    /**
+     * Rename a file
+     */
+    async function renameFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.renameFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Rename response:", data);
+            showNotification("File renamed successfully!");
+
+            // Refresh the list after successful rename
+            loadFilesForCurrentPath();
+
+        } catch (error) {
+            console.error("Error renaming file:", error);
+            showNotification("Error renaming file");
+        }
+    }
+
+    /**
+     * Download a file using hidden iframe to mask URL
+     */
+    function downloadFile(filePath, fileName) {
+        // Create hidden iframe for download
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+
+        // Build the download URL (won't be visible to users)
+        const downloadUrl = `${apiEndpoints.baseUrl}${apiEndpoints.downloadFile}?filePath=${encodeURIComponent(filePath)}`;
+        iframe.src = downloadUrl;
+
+        document.body.appendChild(iframe);
+
+        // Remove iframe after download
+        setTimeout(() => {
+            if (document.body.contains(iframe)) {
+                document.body.removeChild(iframe);
+            }
+        }, 5000);
+
+        showNotification(`Downloading "${fileName}"...`);
+    }
+
+    /**
+     * Show the rename modal
+     */
+    function showRenameModal(item) {
+        appState.renameItem = item;
+        domElements.renameInput.value = item.fileName;
+        domElements.renameInput.placeholder = item.fileName;
+        domElements.renameModal.style.display = 'block';
+        domElements.overlay.style.display = 'block';
+        domElements.renameInput.focus();
+        domElements.renameInput.select();
+    }
+
+    /**
+     * Handle rename confirmation
+     */
+    function handleRenameConfirm() {
+        const newName = domElements.renameInput.value.trim();
+        if (!newName) {
+            showNotification("Please enter a valid name");
+            return;
+        }
+
+        if (appState.renameItem) {
+            // Calculate new path by replacing the last part of the path with new name
+            const oldPath = appState.renameItem.filePath;
+            const pathParts = oldPath.split('/');
+            pathParts[pathParts.length - 1] = newName;
+            const newPath = pathParts.join('/');
+
+            renameFile(oldPath, newPath);
+
+            // Update the item name in local data for immediate feedback
+            const itemIndex = appState.fileList.findIndex(i => i.id == appState.renameItem.id);
+            if (itemIndex !== -1) {
+                appState.fileList[itemIndex].fileName = newName;
+                appState.fileList[itemIndex].filePath = newPath;
+            }
+        }
+
+        closeRenameModal();
+    }
+
+    /**
+     * Handle rename cancellation
+     */
+    function handleRenameCancel() {
+        closeRenameModal();
+    }
+
+    /**
+     * Close the rename modal
+     */
+    function closeRenameModal() {
+        domElements.renameModal.style.display = 'none';
+        domElements.overlay.style.display = 'none';
+        appState.renameItem = null;
+    }
+
+    /**
+     * Show a notification message
+     */
+    function showNotification(message) {
+        domElements.notification.textContent = message;
+        domElements.notification.style.display = 'block';
+
+        setTimeout(() => {
+            domElements.notification.style.display = 'none';
+        }, 3000);
+    }
+</script>
+</body>
+</html>
