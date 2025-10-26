@@ -3,11 +3,13 @@ package com.filehub.client.usermanagement.controller;
 import java.util.ArrayList;
 import java.util.Map;
 
+import com.filehub.client.FMConstants;
 import com.filehub.client.filemanagement.model.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import com.filehub.client.audit.service.AuditService;
@@ -26,10 +28,10 @@ public class UserController {
 	AuditService auditService;
 	
 	@PostMapping("/postregisteruser")
-	public String registerUser(@RequestBody UserModel userModel) 
+	public void registerUser(@RequestBody UserModel userModel)
 	{
 		auditService.setValue(userModel.userName, "User management", "RegisterUser");
-		return userService.registerUser(userModel);
+		userService.registerUser(userModel);
 	}
 
     @GetMapping("/registeruser")
@@ -39,11 +41,27 @@ public class UserController {
         return "registeruser";
     }
 
+//	@GetMapping("/loginuser")
+//	public String loginUser()
+//	{
+//		System.out.println("loginuser");
+//		return "login";
+//	}
+
 	@GetMapping("/loginuser")
-	public String loginUser()
-	{
-		System.out.println("loginuser");
-		return "login";
+	public String showLoginPage(@RequestParam(value = "error", required = false) String error,
+								@RequestParam(value = "logout", required = false) String logout,
+								Model model) {
+
+		if (error != null) {
+			model.addAttribute("error", "Invalid username or password");
+		}
+
+		if (logout != null) {
+			model.addAttribute("message", "You have been logged out successfully");
+		}
+
+		return "login"; // Your login page template name
 	}
 
 	@GetMapping("/successlogin")
@@ -51,6 +69,7 @@ public class UserController {
 	{
 		userService.loginUser(authentication.getName());
 		System.out.println("successlogin");
+		FMConstants fmConstants = new FMConstants();
 		return "/dashboard";
 	}
 

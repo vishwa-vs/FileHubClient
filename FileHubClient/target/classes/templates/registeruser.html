@@ -26,7 +26,7 @@
             display: flex;
             width: 100%;
             max-width: 1000px;
-            min-height: 600px;
+            min-height: 900px;
             background: white;
             border-radius: 20px;
             overflow: hidden;
@@ -65,7 +65,7 @@
             flex-direction: column;
             justify-content: center;
             overflow-y: auto;
-            max-height: 600px;
+            max-height: 850px;
         }
 
         .register-form {
@@ -358,11 +358,11 @@
             <div></div>
             <div></div>
         </div>
-        <h1>Join Our Community</h1>
+        <h1>Join Our File Hub  Community</h1>
         <p>Create an account to unlock all features and start your journey with us. We're excited to have you on board!</p>
     </div>
     <div class="right-panel">
-        <form class="register-form" id="registerForm" th:action="@{/user/postregisteruser}" method="post">
+        <form class="register-form" id="registerForm">
             <h2>Create Account</h2>
             <div class="form-group">
                 <label for="username">Username</label>
@@ -376,7 +376,7 @@
             </div>
             <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                <input type="tel" id="phone" name="phnNumber" placeholder="Enter your phone number">
                 <div class="error-message" id="phoneError">Please enter a valid phone number</div>
             </div>
             <div class="form-group">
@@ -474,6 +474,41 @@
         const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,}$/;
         return re.test(password);
     }
+    document.getElementById("registerForm").addEventListener("submit", function (event) {
+        event.preventDefault(); // prevent page reload
+
+        const user = {
+            userName: document.getElementById("username").value,
+            email: document.getElementById("email").value,
+            phnNumber: document.getElementById("phone").value,
+            password: document.getElementById("password").value,
+            confirmPassword: document.getElementById("confirmPassword").value
+        };
+
+        fetch("http://localhost:8080/user/postregisteruser", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(user)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to register user");
+            }
+            return response.text(); // or .json() if backend returns JSON
+        })
+        .then(data => {
+            alert("✅ Registration successful!");
+            console.log(data);
+            // You can redirect if needed
+            // window.location.href = "/user/login";
+        })
+        .catch(error => {
+            alert("❌ Registration failed: " + error.message);
+            console.error(error);
+        });
+    });
 </script>
 </body>
 </html>

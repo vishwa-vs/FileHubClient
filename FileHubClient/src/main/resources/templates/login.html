@@ -18,7 +18,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-color: #ffffff;
+            background-color: #f8f9fa;
             padding: 20px;
         }
 
@@ -56,6 +56,7 @@
             font-size: 1.1rem;
             line-height: 1.6;
             z-index: 2;
+            opacity: 0.9;
         }
 
         .right-panel {
@@ -74,10 +75,11 @@
             color: #333;
             margin-bottom: 30px;
             font-size: 2rem;
+            font-weight: 600;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             position: relative;
         }
 
@@ -86,6 +88,7 @@
             margin-bottom: 8px;
             color: #555;
             font-weight: 500;
+            font-size: 0.95rem;
         }
 
         .form-group input {
@@ -95,12 +98,19 @@
             border-radius: 8px;
             font-size: 1rem;
             transition: all 0.3s;
+            background-color: #fafafa;
         }
 
         .form-group input:focus {
             border-color: #6a11cb;
             box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
             outline: none;
+            background-color: white;
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
         }
 
         .password-container {
@@ -114,6 +124,9 @@
             transform: translateY(-50%);
             cursor: pointer;
             color: #777;
+            background: none;
+            border: none;
+            padding: 5px;
         }
 
         .toggle-password:hover {
@@ -123,15 +136,25 @@
         .error-message {
             color: #e74c3c;
             font-size: 0.85rem;
-            margin-top: 5px;
+            margin-top: 6px;
             display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        .error-message i {
+            font-size: 0.8rem;
         }
 
         .options {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .remember-me {
@@ -141,12 +164,23 @@
 
         .remember-me input {
             margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            accent-color: #6a11cb;
+        }
+
+        .remember-me label {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            cursor: pointer;
         }
 
         .forgot-password {
             color: #6a11cb;
             text-decoration: none;
             font-weight: 500;
+            font-size: 0.9rem;
         }
 
         .forgot-password:hover {
@@ -164,6 +198,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
         }
 
         .login-btn:hover {
@@ -171,10 +206,15 @@
             box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
         }
 
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
         .signup-link {
             text-align: center;
             margin-top: 20px;
             color: #555;
+            font-size: 0.95rem;
         }
 
         .signup-link a {
@@ -185,6 +225,28 @@
 
         .signup-link a:hover {
             text-decoration: underline;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-error {
+            background-color: #fee;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            color: #155724;
         }
 
         .circles {
@@ -331,26 +393,44 @@
         <p>Sign in to access your account and continue your journey with us. We're glad to have you back!</p>
     </div>
     <div class="right-panel">
+        <!-- Alert for login errors -->
+        <div class="alert alert-error" id="loginError">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorMessage">Invalid username or password</span>
+        </div>
+
+        <!-- Success message for logout or other actions -->
+        <div class="alert alert-success" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <span id="successText">You have been logged out successfully</span>
+        </div>
+
         <form class="login-form" id="loginForm" action="/user/postloginuser" method="post">
             <h2>Sign In</h2>
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" name="username" placeholder="Enter your email">
-                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                <div class="error-message" id="emailError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Please enter a valid email address
+                </div>
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
                 <div class="password-container">
                     <input type="password" id="password" name="password" placeholder="Enter your password">
-                    <span class="toggle-password" id="togglePassword">
-                            <i class="fas fa-eye"></i>
-                        </span>
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
                 </div>
-                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+                <div class="error-message" id="passwordError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Password must be at least 6 characters
+                </div>
             </div>
             <div class="options">
                 <div class="remember-me">
-                    <input type="checkbox" id="remember">
+                    <input type="checkbox" id="remember" name="remember-me">
                     <label for="remember">Remember me</label>
                 </div>
                 <a href="#" class="forgot-password">Forgot password?</a>
@@ -364,24 +444,101 @@
 </div>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Elements
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordError = document.getElementById('passwordError');
+        const emailError = document.getElementById('emailError');
+        const loginError = document.getElementById('loginError');
+        const successMessage = document.getElementById('successMessage');
 
-    // Password visibility toggle
-    const togglePassword = document.getElementById('togglePassword');
-    const passwordInput = document.getElementById('password');
+        // Initially hide error messages
+        emailError.style.display = 'none';
+        passwordError.style.display = 'none';
+        loginError.style.display = 'none';
+        successMessage.style.display = 'none';
 
-    togglePassword.addEventListener('click', function() {
-        // Toggle the type attribute
-        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-        passwordInput.setAttribute('type', type);
+        // Password visibility toggle
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
 
-        // Toggle the eye icon
-        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        // Email validation function
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Handle URL parameters for errors
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        const logout = urlParams.get('logout');
+
+        if (error) {
+            loginError.style.display = 'flex';
+        }
+
+        if (logout) {
+            successMessage.style.display = 'flex';
+        }
+
+        // Form validation
+        loginForm.addEventListener('submit', function(e) {
+            let isValid = true;
+
+            // Reset styles
+            emailInput.classList.remove('error');
+            passwordInput.classList.remove('error');
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+
+            // Validate email
+            if (!emailInput.value.trim()) {
+                emailInput.classList.add('error');
+                emailError.style.display = 'flex';
+                isValid = false;
+            } else if (!validateEmail(emailInput.value.trim())) {
+                emailInput.classList.add('error');
+                emailError.style.display = 'flex';
+                isValid = false;
+            }
+
+            // Validate password
+            if (!passwordInput.value) {
+                passwordInput.classList.add('error');
+                passwordError.style.display = 'flex';
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                passwordInput.classList.add('error');
+                passwordError.style.display = 'flex';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+
+        // Real-time validation
+        emailInput.addEventListener('input', function() {
+            if (validateEmail(this.value.trim()) || !this.value.trim()) {
+                this.classList.remove('error');
+                emailError.style.display = 'none';
+            }
+        });
+
+        passwordInput.addEventListener('input', function() {
+            if (!this.value) {
+                this.classList.remove('error');
+                passwordError.style.display = 'none';
+            }
+        });
     });
-
-    function validateEmail(email) {
-        const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        return re.test(String(email).toLowerCase());
-    }
 </script>
 </body>
 </html>

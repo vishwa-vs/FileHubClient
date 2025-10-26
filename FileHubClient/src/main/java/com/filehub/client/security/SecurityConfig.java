@@ -10,6 +10,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
 
@@ -27,7 +29,7 @@ public class SecurityConfig {
 //                                .anyRequest().permitAll()
 
                                 // Public endpoints
-                                .requestMatchers(HttpMethod.POST, "/user/*").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/user/postregisteruser").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/user/registeruser").permitAll()
                                 .requestMatchers("/user/*").permitAll()
                                 .requestMatchers("/user/modifyuser","/user/block-toggle").hasRole("ADMIN")
@@ -41,6 +43,7 @@ public class SecurityConfig {
                         .loginPage("/user/loginuser")
                         .loginProcessingUrl("/user/postloginuser")
                         .defaultSuccessUrl("/user/successlogin",true)
+                        .failureUrl("/user/loginuser?error=true")
                 )
                 .csrf(csrf -> csrf.disable());
         ;
