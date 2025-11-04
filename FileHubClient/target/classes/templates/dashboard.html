@@ -16,26 +16,35 @@
             background-color: #f5f7fa;
             color: #333;
             padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .container {
-            max-width: 800px;
+            width: 95%;
+            max-width: 1200px;
             margin: 0 auto;
             background: white;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         header {
             background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
             color: white;
-            padding: 20px;
+            padding: 25px 30px;
+            flex-shrink: 0;
+            position: relative;
         }
 
         h1 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
+            font-size: 2rem;
+            margin-bottom: 12px;
             text-align: center;
         }
 
@@ -43,29 +52,34 @@
             opacity: 0.9;
             font-weight: 300;
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
         }
 
         .current-path {
             display: flex;
             align-items: center;
             background: rgba(255, 255, 255, 0.2);
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
             flex-wrap: wrap;
+            min-height: 50px;
+            margin-bottom: 15px;
         }
 
         .path-separator {
-            margin: 0 8px;
+            margin: 0 10px;
             opacity: 0.7;
+            font-size: 1.1rem;
         }
 
         .path-item {
             cursor: pointer;
             transition: opacity 0.2s;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 1rem;
         }
 
         .path-item:hover {
@@ -74,67 +88,187 @@
 
         .path-item.current {
             font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* Search Box Styles */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .search-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .search-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-results-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .search-results-info.show {
+            display: block;
+        }
+
+        .clear-search {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 10px;
+        }
+
+        .clear-search:hover {
+            color: #ffeb3b;
         }
 
         .list-container {
-            padding: 20px;
-            max-height: 70vh;
+            padding: 25px 30px;
             overflow-y: auto;
+            flex: 1;
         }
 
         .list-item {
             display: flex;
             align-items: center;
-            padding: 15px;
+            padding: 18px 20px;
             border-bottom: 1px solid #eee;
             transition: background-color 0.2s;
             position: relative;
+            min-height: 80px;
         }
 
         .list-item:hover {
             background-color: #f9f9f9;
         }
 
+        .list-item.highlight {
+            background-color: #fff9c4;
+            border-left: 4px solid #ffeb3b;
+        }
+
+        .list-item.highlight:hover {
+            background-color: #fff59d;
+        }
+
         .item-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 15px;
+            margin-right: 20px;
             color: white;
             font-weight: bold;
             background: #6a11cb;
+            font-size: 1.3rem;
         }
 
         .item-content {
             flex: 1;
+            min-width: 0;
         }
 
         .item-title {
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-title .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #333;
         }
 
         .item-subtitle {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             color: #666;
         }
 
         .item-actions {
             position: relative;
+            margin-left: auto;
         }
 
         .three-dots {
-            width: 32px;
-            height: 32px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: background-color 0.2s;
+            flex-shrink: 0;
         }
 
         .three-dots:hover {
@@ -142,20 +276,20 @@
         }
 
         .dot {
-            width: 4px;
-            height: 4px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
             background-color: #777;
-            margin: 1px;
+            margin: 1.5px;
         }
 
         .menu {
             position: absolute;
             right: 0;
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            width: 180px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            width: 200px;
             z-index: 10;
             display: none;
             overflow: hidden;
@@ -172,11 +306,12 @@
         }
 
         .menu-item {
-            padding: 12px 16px;
+            padding: 14px 18px;
             display: flex;
             align-items: center;
             cursor: pointer;
             transition: background-color 0.2s;
+            font-size: 0.95rem;
         }
 
         .menu-item:hover {
@@ -184,9 +319,10 @@
         }
 
         .menu-item i {
-            margin-right: 10px;
+            margin-right: 12px;
             width: 20px;
             text-align: center;
+            font-size: 1rem;
         }
 
         .menu-item.disabled {
@@ -218,27 +354,59 @@
 
         .notification {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 25px;
+            right: 25px;
             background: #2ecc71;
             color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
             display: none;
             z-index: 20;
+            font-size: 1rem;
+            max-width: 400px;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px 20px;
+            padding: 60px 30px;
             color: #777;
         }
 
         .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 15px;
+            font-size: 4rem;
+            margin-bottom: 20px;
             color: #ddd;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: #777;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6a11cb;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .rename-modal {
@@ -247,77 +415,306 @@
             left: 50%;
             transform: translate(-50%, -50%);
             background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
             z-index: 30;
             display: none;
-            width: 300px;
+            width: 400px;
         }
         .rename-modal h3 {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             color: #333;
+            font-size: 1.3rem;
         }
         .rename-input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            font-size: 1rem;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+        .rename-input:focus {
+            border-color: #6a11cb;
+            outline: none;
         }
         .rename-buttons {
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 12px;
         }
         .rename-btn {
-            padding: 8px 16px;
+            padding: 10px 20px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s;
         }
         .rename-confirm {
             background: #6a11cb;
             color: white;
         }
+        .rename-confirm:hover {
+            background: #5a0db5;
+        }
         .rename-cancel {
             background: #f0f0f0;
             color: #333;
         }
-        @media (max-width: 600px) {
+        .rename-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* File Viewer Modal */
+        .file-viewer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .file-viewer-content {
+            width: 95%;
+            height: 95%;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .file-viewer-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-viewer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .file-viewer-close {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .file-viewer-close:hover {
+            background: #c0392b;
+        }
+
+        .file-viewer-body {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .file-viewer-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-viewer-unsupported {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+        }
+
+        .file-viewer-unsupported i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        /* Logout Button Styles */
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn i {
+            font-size: 1rem;
+        }
+
+        @media (min-width: 1400px) {
             .container {
-                border-radius: 0;
+                width: 98%;
+                max-width: 1400px;
             }
 
+            .list-item {
+                padding: 20px 25px;
+            }
+
+            .item-content {
+                margin-right: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
             body {
-                padding: 0;
+                padding: 10px;
+            }
+
+            .container {
+                width: 100%;
+                border-radius: 8px;
+            }
+
+            header {
+                padding: 20px;
             }
 
             .current-path {
-                font-size: 0.8rem;
-                padding: 8px 12px;
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-actions {
+                justify-content: space-between;
             }
 
             .list-container {
-                max-height: 65vh;
+                padding: 15px 20px;
+            }
+
+            .list-item {
+                padding: 15px;
+                min-height: 70px;
+            }
+
+            .item-icon {
+                width: 45px;
+                height: 45px;
+                margin-right: 15px;
+            }
+
+            .file-viewer-content {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+
+            .logout-container {
+                position: static;
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .logout-btn {
+                display: inline-flex;
             }
         }
     </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 <div class="container">
     <header>
-        <h1>Dynamic Data List</h1>
-        <p class="subtitle">Click the 3-dot menu to see available actions</p>
+        <div class="logout-container">
+            <form action="/logout" method="post">
+                <button type="submit" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+        <h1>File Hub</h1>
+        <p class="subtitle">Access from anywhere</p>
         <div class="current-path" id="currentPath">
             <!-- Dynamic path will be inserted here -->
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search files and folders...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="search-actions">
+                <button class="search-btn" id="searchFilesBtn" data-type="files">
+                    <i class="fas fa-file"></i> Files
+                </button>
+                <button class="search-btn" id="searchFoldersBtn" data-type="folders">
+                    <i class="fas fa-folder"></i> Folders
+                </button>
+                <button class="search-btn active" id="searchAllBtn" data-type="all">
+                    <i class="fas fa-search"></i> All
+                </button>
+            </div>
+        </div>
+
+        <div class="search-results-info" id="searchResultsInfo">
+            <!-- Search results info will be inserted here -->
         </div>
     </header>
 
     <div class="list-container" id="listContainer">
         <!-- Dynamic content will be inserted here -->
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <h3>Loading files...</h3>
+            <p>Please wait while we load your files and folders</p>
+        </div>
     </div>
 </div>
 
@@ -334,53 +731,352 @@
         <button class="rename-btn rename-confirm" id="renameConfirm">Rename</button>
     </div>
 </div>
-<script>
-    // Sample dynamic data
-    var dynamicData = [];
-    var currentPath = [
-        { name: "Home", id: "home", path: "" }
-    ];
-    var copyPath = "";
-    var movePath = "";
-    var pasteEnabled = false;
-    var pasteAction = ""; // 'copy' or 'move'
-    var currentRenameItem = null;
 
-    document.addEventListener("DOMContentLoaded", async function() {
-        const url = "/file/listfile?path=initial";
+<!-- File Viewer Modal -->
+<div class="file-viewer-modal" id="fileViewerModal">
+    <div class="file-viewer-content">
+        <div class="file-viewer-header">
+            <div class="file-viewer-title" id="fileViewerTitle">File Viewer</div>
+            <button class="file-viewer-close" id="fileViewerClose">✕</button>
+        </div>
+        <div class="file-viewer-body" id="fileViewerBody">
+            <!-- Content will be dynamically inserted -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Application state
+    const appState = {
+        fileList: [],
+        currentPath: [{ name: "Home", id: "home", path: "" }],
+        clipboard: {
+            sourcePath: "",
+            isActive: false,
+            actionType: "" // 'copy' or 'move'
+        },
+        renameItem: null,
+        searchState: {
+            query: "",
+            searchType: "all", // 'all', 'files', 'folders'
+            isSearching: false,
+            searchResults: []
+        }
+    };
+
+    // DOM Elements
+    const domElements = {
+        currentPath: document.getElementById('currentPath'),
+        listContainer: document.getElementById('listContainer'),
+        overlay: document.getElementById('overlay'),
+        notification: document.getElementById('notification'),
+        renameModal: document.getElementById('renameModal'),
+        renameInput: document.getElementById('renameInput'),
+        renameCancel: document.getElementById('renameCancel'),
+        renameConfirm: document.getElementById('renameConfirm'),
+        fileViewerModal: document.getElementById('fileViewerModal'),
+        fileViewerTitle: document.getElementById('fileViewerTitle'),
+        fileViewerBody: document.getElementById('fileViewerBody'),
+        fileViewerClose: document.getElementById('fileViewerClose'),
+        searchInput: document.getElementById('searchInput'),
+        searchFilesBtn: document.getElementById('searchFilesBtn'),
+        searchFoldersBtn: document.getElementById('searchFoldersBtn'),
+        searchAllBtn: document.getElementById('searchAllBtn'),
+        searchResultsInfo: document.getElementById('searchResultsInfo')
+    };
+
+    // API endpoints
+    const apiEndpoints = {
+        baseUrl: "http://192.168.77.85:8082",
+        listFiles: "/file/listfile",
+        copyFile: "/file/copyfile",
+        moveFile: "/file/movefile",
+        renameFile: "/file/renamefile",
+        viewFile: "/file/viewfile",
+        downloadFile: "/file/downloadfile"
+    };
+
+    // File type mappings for iframe viewing
+    const viewableFileTypes = {
+        'pdf': 'application/pdf',
+        'txt': 'text/plain',
+        'html': 'text/html',
+        'htm': 'text/html',
+        'xml': 'application/xml',
+        'json': 'application/json',
+        'csv': 'text/csv'
+    };
+
+    const imageFileTypes = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg', 'webp'];
+    const textFileTypes = ['txt', 'md', 'js', 'css', 'html', 'htm', 'xml', 'json', 'csv', 'java', 'py', 'cpp', 'c', 'php'];
+
+    // Initialize application
+    document.addEventListener("DOMContentLoaded", initializeApp);
+
+    /**
+     * Initialize the application
+     */
+    async function initializeApp() {
+        await loadInitialData();
+        setupEventListeners();
+    }
+
+    /**
+     * Load initial data for the application
+     */
+    async function loadInitialData() {
         try {
+            const url = `${apiEndpoints.listFiles}?path=initial`;
             const response = await fetch(url, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                }
+                headers: { "Content-Type": "application/json" }
             });
 
             if (!response.ok) throw new Error("Network response was not ok");
 
             const data = await response.json();
-            dynamicData = data.data;
+            appState.fileList = data.data;
 
-            console.log("dynamicData populated:", dynamicData);
             renderCurrentPath();
-            renderList(dynamicData);
+            renderFileList();
 
         } catch (error) {
             console.error("Error fetching file list:", error);
+            showNotification("Error loading files");
         }
-    });
+    }
 
-    // Function to render the current path
+    /**
+     * Set up event listeners for the application
+     */
+    function setupEventListeners() {
+        // Rename modal event listeners
+        domElements.renameConfirm.addEventListener('click', handleRenameConfirm);
+        domElements.renameCancel.addEventListener('click', handleRenameCancel);
+        domElements.renameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleRenameConfirm();
+        });
+
+        // File viewer event listeners
+        domElements.fileViewerClose.addEventListener('click', closeFileViewer);
+
+        // Close menu when clicking outside
+        domElements.overlay.addEventListener('click', function() {
+            closeAllMenus();
+            closeFileViewer();
+        });
+
+        // Close menu when scrolling
+        window.addEventListener('scroll', closeAllMenus);
+
+        // Close file viewer with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFileViewer();
+            }
+        });
+
+        // Search event listeners
+        domElements.searchInput.addEventListener('input', handleSearchInput);
+        domElements.searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Search type buttons
+        domElements.searchFilesBtn.addEventListener('click', function() {
+            setSearchType('files');
+        });
+        domElements.searchFoldersBtn.addEventListener('click', function() {
+            setSearchType('folders');
+        });
+        domElements.searchAllBtn.addEventListener('click', function() {
+            setSearchType('all');
+        });
+    }
+
+    /**
+     * Handle search input
+     */
+    function handleSearchInput(e) {
+        const query = e.target.value.trim();
+        appState.searchState.query = query;
+
+        if (query.length === 0) {
+            clearSearch();
+        } else if (query.length >= 2) {
+            performSearch();
+        }
+    }
+
+    /**
+     * Set search type and update UI
+     */
+    function setSearchType(type) {
+        appState.searchState.searchType = type;
+
+        // Update button states
+        domElements.searchFilesBtn.classList.remove('active');
+        domElements.searchFoldersBtn.classList.remove('active');
+        domElements.searchAllBtn.classList.remove('active');
+
+        document.getElementById(`search${type.charAt(0).toUpperCase() + type.slice(1)}Btn`).classList.add('active');
+
+        // If there's a search query, perform search with new type
+        if (appState.searchState.query.length >= 2) {
+            performSearch();
+        }
+    }
+
+    /**
+     * Perform search based on current query and type
+     */
+    function performSearch() {
+        const query = appState.searchState.query.toLowerCase();
+        const searchType = appState.searchState.searchType;
+
+        if (query.length < 2) {
+            showNotification("Please enter at least 2 characters to search");
+            return;
+        }
+
+        appState.searchState.isSearching = true;
+
+        // Filter items based on search criteria
+        const results = appState.fileList.filter(item => {
+            const matchesQuery = item.fileName.toLowerCase().includes(query);
+
+            if (searchType === 'files') {
+                return matchesQuery && item.file;
+            } else if (searchType === 'folders') {
+                return matchesQuery && !item.file;
+            } else {
+                return matchesQuery;
+            }
+        });
+
+        appState.searchState.searchResults = results;
+
+        // Show search results
+        renderSearchResults(results, query);
+        showNotification(`Found ${results.length} results for "${query}"`);
+    }
+
+    /**
+     * Render search results
+     */
+    function renderSearchResults(results, query) {
+        if (results.length === 0) {
+            domElements.listContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No results found</h3>
+                    <p>No items match your search for "${query}"</p>
+                    <p>Try different keywords or search in all items</p>
+                </div>
+            `;
+        } else {
+            const searchResultsHTML = results.map(item => createFileListItemHTML(item, query)).join('');
+            domElements.listContainer.innerHTML = searchResultsHTML;
+            setupFileListEventListeners();
+        }
+
+        // Show search results info
+        const typeText = appState.searchState.searchType === 'files' ? 'files' :
+                        appState.searchState.searchType === 'folders' ? 'folders' : 'items';
+
+        domElements.searchResultsInfo.innerHTML = `
+            Found ${results.length} ${typeText} matching "${query}"
+            <button class="clear-search" onclick="clearSearch()">
+                Clear search
+            </button>
+        `;
+        domElements.searchResultsInfo.classList.add('show');
+    }
+
+    /**
+     * Clear search and show all items
+     */
+    function clearSearch() {
+        appState.searchState.query = "";
+        appState.searchState.isSearching = false;
+        appState.searchState.searchResults = [];
+
+        domElements.searchInput.value = "";
+        domElements.searchResultsInfo.classList.remove('show');
+
+        renderFileList();
+        showNotification("Search cleared");
+    }
+
+    /**
+     * Create HTML for a file list item with search highlighting
+     */
+    function createFileListItemHTML(item, searchQuery = "") {
+        const isFile = item.file;
+        const icon = isFile ? "📝" : "📁";
+        const clickHandler = isFile ?
+            `openFile('${item.id}')` :
+            `navigateToFolder('${item.id}')`;
+
+        const menuItems = isFile ?
+            createFileMenuItems(item.id) :
+            createFolderMenuItems(item.id);
+
+        // Highlight search term in title
+        let titleHTML = item.fileName;
+        if (searchQuery && searchQuery.length >= 2) {
+            const regex = new RegExp(`(${escapeRegex(searchQuery)})`, 'gi');
+            titleHTML = item.fileName.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        const highlightClass = appState.searchState.isSearching ? 'highlight' : '';
+
+        return `
+            <div class="list-item ${highlightClass}" data-id="${item.id}">
+                <div class="item-icon" onclick="${clickHandler}">
+                    ${icon}
+                </div>
+                <div class="item-content" onclick="${clickHandler}">
+                    <div class="item-title">${titleHTML}</div>
+                    <div class="item-subtitle">${item.fileSize || 'Folder'}</div>
+                </div>
+                <div class="item-actions">
+                    <div class="three-dots" data-id="${item.id}">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="menu" id="menu-${item.id}">
+                        ${menuItems}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    /**
+     * Escape special characters for regex
+     */
+    function escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+     /**
+     * Render the current path navigation
+     */
     function renderCurrentPath() {
-        const pathContainer = document.getElementById('currentPath');
-        pathContainer.innerHTML = currentPath.map((item, index) => `
-            <span class="path-item ${index === currentPath.length - 1 ? 'current' : ''}"
-                  data-id="${item.id}"
-                  data-index="${index}">
-                ${item.name}
-            </span>
-            ${index < currentPath.length - 1 ? '<span class="path-separator">/</span>' : ''}
-        `).join('');
+        const pathElements = appState.currentPath.map((item, index) => {
+            const isCurrent = index === appState.currentPath.length - 1;
+
+            return `
+                <span class="path-item ${isCurrent ? 'current' : ''}"
+                      data-index="${index}">
+                    ${item.name}
+                </span>
+                ${index < appState.currentPath.length - 1 ? '<span class="path-separator">/</span>' : ''}
+            `;
+        }).join('');
+
+        domElements.currentPath.innerHTML = pathElements;
 
         // Add event listeners to path items
         document.querySelectorAll('.path-item').forEach(item => {
@@ -391,133 +1087,12 @@
         });
     }
 
-    // Function to navigate in the path
-    function navigateToPath(index) {
-        if (index < currentPath.length - 1) {
-            // Navigate back to the clicked path level
-            currentPath = currentPath.slice(0, index + 1);
-            renderCurrentPath();
-
-            // Fetch data for the new path
-            fetchDataForPath(currentPath[currentPath.length - 1].path);
-
-            // Show notification
-            showNotification(`Navigated to ${currentPath[currentPath.length - 1].name}`);
-        }
-    }
-
-    // Function to fetch data for a specific path
-    async function fetchDataForPath(path) {
-        const url = `/file/listfile?path=${encodeURIComponent(path)}`;
-        try {
-            const response = await fetch(url, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            });
-
-            if (!response.ok) throw new Error("Network response was not ok");
-
-            const data = await response.json();
-            dynamicData = data.data;
-            renderList(dynamicData);
-
-        } catch (error) {
-            console.error("Error fetching file list:", error);
-            showNotification("Error loading directory contents");
-        }
-    }
-
-    function copyFile(srcpath,destPath) {
-        console.log("copyFile");
-        const url = `/file/copyfile`;
-        const body = {
-            sPath: srcpath,   // make sure matches ModifyFileRequest fields
-            dPath: destPath
-        };
-        console.log(url);
-        const response = fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(body) // send JSON body
-
-        }).then(response => {
-            if (!response.ok) throw new Error("Network response was not ok");
-            return response.json(); // parse JSON response
-        }).then(data => {
-            console.log("Copy response:", data);
-            showNotification("File copied successfully!");
-        }).catch(error => {
-            console.error("Error copying contents:", error);
-            showNotification("Error copying contents");
-        });
-    }
-    function moveFile(srcpath,destPath) {
-        console.log("moveFile");
-        const url = `/file/movefile`;
-        const body = {
-            sPath: srcpath,   // make sure matches ModifyFileRequest fields
-            dPath: destPath
-        };
-        console.log(url);
-        const response = fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(body) // send JSON body
-
-        }).then(response => {
-            if (!response.ok) throw new Error("Network response was not ok");
-            return response.json(); // parse JSON response
-        }).then(data => {
-            console.log("Move response:", data);
-            showNotification("File moved successfully!");
-            // Refresh the list after successful move
-            fetchDataForPath(currentPath[currentPath.length - 1].path);
-        }).catch(error => {
-            console.error("Error moving contents:", error);
-            showNotification("Error moving contents");
-        });
-    }
-
-    function renameFile(srcpath,destPath) {
-        console.log("renameFile");
-        const url = `/file/renamefile`;
-        const body = {
-            sPath: srcpath,   // make sure matches ModifyFileRequest fields
-            dPath: destPath
-        };
-        console.log(url);
-        const response = fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(body) // send JSON body
-
-        }).then(response => {
-            if (!response.ok) throw new Error("Network response was not ok");
-            return response.json(); // parse JSON response
-        }).then(data => {
-            console.log("Move response:", data);
-            showNotification("File renamed successfully!");
-            // Refresh the list after successful move
-            fetchDataForPath(currentPath[currentPath.length - 1].path);
-        }).catch(error => {
-            console.error("Error rename file:", error);
-            showNotification("Error rename file");
-        });
-    }
-    // Function to render the list
-    function renderList(dynamicData) {
-        const listContainer = document.getElementById('listContainer');
-
-        if (dynamicData.length === 0) {
-            listContainer.innerHTML = `
+    /**
+     * Render the file list
+     */
+    function renderFileList() {
+        if (appState.fileList.length === 0) {
+            domElements.listContainer.innerHTML = `
                 <div class="empty-state">
                     <i class="fas fa-folder-open"></i>
                     <h3>No items found</h3>
@@ -527,86 +1102,78 @@
             return;
         }
 
-        listContainer.innerHTML = dynamicData.map(item =>`
-            <div class="list-item" data-id="${item.id}">
-                <div class="item-icon" style="cursor: ${item.file ? 'pointer' : 'pointer'};" onclick="${item.file ? `openFileInBrowserOnClick('${item.id}')` : `navigateToFolderOnClick('${item.id}')`}">
-                    ${item.file ? "📝" : "📁"}
-                </div>
-                <div class="item-content" style="cursor: ${item.file ? 'pointer' : 'pointer'};" onclick="${item.file ? `openFileInBrowserOnClick('${item.id}')` : `navigateToFolderOnClick('${item.id}')`}">
-                    <div class="item-title">${item.fileName}</div>
-                    <div class="item-subtitle">${item.fileSize || 'Folder'}</div>
-                </div>
-                <div class="item-actions">
-                    <div class="three-dots" data-id="${item.id}">
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                        <div class="dot"></div>
-                    </div>
-                    <div class="menu" id="menu-${item.id}">
-                        ${item.file ? `
-                            <div class="menu-item" data-action="open" data-id="${item.id}">
-                                <i class="fas fa-open"></i> Open
-                            </div>
-                            <div class="menu-item" data-action="download" data-id="${item.id}">
-                                <i class="fas fa-download"></i> Download
-                            </div>
-                            <div class="menu-item" data-action="copy" data-id="${item.id}">
-                                <i class="fas fa-copy"></i> Copy
-                            </div>
-                            <div class="menu-item" data-action="move" data-id="${item.id}">
-                                <i class="fas fa-folder"></i> Move
-                            </div>
-                        ` : `
-                            <div class="menu-item" data-action="open" data-id="${item.id}">
-                                <i class="fas fa-folder-open"></i> Open
-                            </div>
-                        <div class="menu-item" data-action="copy" data-id="${item.id}">
-                            <i class="fas fa-copy"></i> Copy
-                        </div>
-                        <div class="menu-item" data-action="move" data-id="${item.id}">
-                            <i class="fas fa-folder"></i> Move
-                        </div>
-                            ${pasteEnabled ? `
-                                <div class="menu-item" data-action="paste" data-id="${item.id}">
-                            <i class="fas fa-paste"></i> Paste
-                        </div>
-                            ` : ''}
-                        `}
-                        <div class="menu-item" data-action="rename" data-id="${item.id}">
-                            <i class="fas fa-edit"></i> Rename
-                        </div>
-                        <div class="menu-item delete" data-action="delete" data-id="${item.id}">
-                            <i class="fas fa-trash"></i> Delete
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `).join('');
+        const fileListHTML = appState.fileList.map(item => createFileListItemHTML(item)).join('');
+        domElements.listContainer.innerHTML = fileListHTML;
 
+        setupFileListEventListeners();
+    }
+
+    /**
+     * Create menu items for a file
+     */
+    function createFileMenuItems(itemId) {
+        return `
+            <div class="menu-item" data-action="open" data-id="${itemId}">
+                <i class="fas fa-open"></i> Open
+            </div>
+            <div class="menu-item" data-action="download" data-id="${itemId}">
+                <i class="fas fa-download"></i> Download
+            </div>
+            <div class="menu-item" data-action="copy" data-id="${itemId}">
+                <i class="fas fa-copy"></i> Copy
+            </div>
+            <div class="menu-item" data-action="move" data-id="${itemId}">
+                <i class="fas fa-folder"></i> Move
+            </div>
+            <div class="menu-item" data-action="rename" data-id="${itemId}">
+                <i class="fas fa-edit"></i> Rename
+            </div>
+            <div class="menu-item delete" data-action="delete" data-id="${itemId}">
+                <i class="fas fa-trash"></i> Delete
+            </div>
+        `;
+    }
+
+    /**
+     * Create menu items for a folder
+     */
+    function createFolderMenuItems(itemId) {
+        const pasteOption = appState.clipboard.isActive ? `
+            <div class="menu-item" data-action="paste" data-id="${itemId}">
+                <i class="fas fa-paste"></i> Paste
+            </div>
+        ` : '';
+
+        return `
+            <div class="menu-item" data-action="open" data-id="${itemId}">
+                <i class="fas fa-folder-open"></i> Open
+            </div>
+            <div class="menu-item" data-action="copy" data-id="${itemId}">
+                <i class="fas fa-copy"></i> Copy
+            </div>
+            <div class="menu-item" data-action="move" data-id="${itemId}">
+                <i class="fas fa-folder"></i> Move
+            </div>
+            ${pasteOption}
+            <div class="menu-item" data-action="rename" data-id="${itemId}">
+                <i class="fas fa-edit"></i> Rename
+            </div>
+            <div class="menu-item delete" data-action="delete" data-id="${itemId}">
+                <i class="fas fa-trash"></i> Delete
+            </div>
+        `;
+    }
+
+    /**
+     * Set up event listeners for file list items
+     */
+    function setupFileListEventListeners() {
         // Add event listeners to 3-dot buttons
         document.querySelectorAll('.three-dots').forEach(button => {
             button.addEventListener('click', function(e) {
                 e.stopPropagation();
                 const itemId = this.getAttribute('data-id');
-                const menu = document.getElementById(`menu-${itemId}`);
-
-                // Close any open menus
-                document.querySelectorAll('.menu').forEach(m => {
-                    if (m.id !== `menu-${itemId}`) {
-                        m.style.display = 'none';
-                    }
-                });
-                // Calculate available space and position menu accordingly
-                positionMenu(this, menu);
-
-                // Toggle current menu
-                if (menu.style.display === 'block') {
-                    menu.style.display = 'none';
-                    document.getElementById('overlay').style.display = 'none';
-                } else {
-                    menu.style.display = 'block';
-                    document.getElementById('overlay').style.display = 'block';
-                }
+                toggleMenu(itemId);
             });
         });
 
@@ -620,10 +1187,28 @@
         });
     }
 
-    // Function to position menu based on available space
+    /**
+     * Toggle the menu for a specific item
+     */
+    function toggleMenu(itemId) {
+        const menu = document.getElementById(`menu-${itemId}`);
+        const button = document.querySelector(`.three-dots[data-id="${itemId}"]`);
+
+        // Close any open menus
+        closeAllMenus();
+
+        // Position and show the menu
+        positionMenu(button, menu);
+        menu.style.display = 'block';
+        domElements.overlay.style.display = 'block';
+    }
+
+    /**
+     * Position the menu based on available space
+     */
     function positionMenu(button, menu) {
         const buttonRect = button.getBoundingClientRect();
-        const menuHeight = 250; // Increased menu height to accommodate paste option
+        const menuHeight = 250;
         const viewportHeight = window.innerHeight;
 
         // Check if there's enough space below the button
@@ -640,89 +1225,161 @@
         }
     }
 
-    function navigateToFolderOnClick(itemId){
-        const item = dynamicData.find(i => i.id == itemId);
-        if (!item.file) {
-            navigateToFolder(item.fileName, item.filePath);
-        }
-    }
-
-    function openFileInBrowserOnClick(itemId){
-        console.log("openFileInBrowserOnClick");
-        const item = dynamicData.find(i => i.id == itemId);
-        if (item.file) {
-            openFileInBrowser(item.filePath);
-        }
-    }
-
-    // Function to navigate to a folder
-    function navigateToFolder(folderName, folderPath) {
-        // Add new folder to path
-        console.log("navigateToFolder: "+folderPath);
-        currentPath.push({
-            name: folderName,
-            id: folderName.toLowerCase().replace(/\s+/g, '-'),
-            path: folderPath
+    /**
+     * Close all open menus
+     */
+    function closeAllMenus() {
+        document.querySelectorAll('.menu').forEach(menu => {
+            menu.style.display = 'none';
         });
-
-        renderCurrentPath();
-        fetchDataForPath(folderPath);
-        showNotification(`Opened folder: ${folderName}`);
+        domElements.overlay.style.display = 'none';
     }
 
-    // Function to handle menu actions
+    /**
+     * Close file viewer
+     */
+    function closeFileViewer() {
+        domElements.fileViewerModal.style.display = 'none';
+        domElements.overlay.style.display = 'none';
+        // Clear iframe content
+        domElements.fileViewerBody.innerHTML = '';
+    }
+
+    /**
+     * Navigate to a specific path in the breadcrumb
+     */
+    function navigateToPath(index) {
+        if (index < appState.currentPath.length - 1) {
+            // Navigate back to the clicked path level
+            appState.currentPath = appState.currentPath.slice(0, index + 1);
+            renderCurrentPath();
+            loadFilesForCurrentPath();
+            showNotification(`Navigated to ${appState.currentPath[appState.currentPath.length - 1].name}`);
+        }
+    }
+
+    /**
+     * Load files for the current path
+     */
+    async function loadFilesForCurrentPath() {
+        const currentPath = appState.currentPath[appState.currentPath.length - 1].path;
+        const url = `${apiEndpoints.listFiles}?path=${encodeURIComponent(currentPath)}`;
+
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            appState.fileList = data.data;
+            renderFileList();
+
+        } catch (error) {
+            console.error("Error fetching file list:", error);
+            showNotification("Error loading directory contents");
+        }
+    }
+
+    /**
+     * Navigate to a folder
+     */
+    function navigateToFolder(itemId) {
+        const item = appState.fileList.find(i => i.id == itemId);
+        if (!item.file) {
+            appState.currentPath.push({
+                name: item.fileName,
+                id: item.fileName.toLowerCase().replace(/\s+/g, '-'),
+                path: item.filePath
+            });
+
+            renderCurrentPath();
+            loadFilesForCurrentPath();
+            showNotification(`Opened folder: ${item.fileName}`);
+        }
+    }
+
+    /**
+     * Open a file in the browser using iframe to mask URL
+     */
+    function openFile(itemId) {
+        const item = appState.fileList.find(i => i.id == itemId);
+        if (item.file) {
+            const fileExtension = getFileExtension(item.fileName).toLowerCase();
+
+            // Show file in modal iframe to mask the URL
+            showFileInModal(item.fileName, item.filePath, fileExtension);
+            showNotification(`Opening "${item.fileName}"...`);
+        }
+    }
+
+    /**
+     * Get file extension
+     */
+    function getFileExtension(filename) {
+        return filename.slice((filename.lastIndexOf('.') - 1 >>> 0) + 2);
+    }
+
+    /**
+     * Show file in modal iframe
+     */
+    function showFileInModal(fileName, filePath, fileExtension) {
+        // Set modal title
+        domElements.fileViewerTitle.textContent = fileName;
+
+        // Clear previous content
+        domElements.fileViewerBody.innerHTML = '';
+
+        // Create iframe for viewing
+        const iframe = document.createElement('iframe');
+        iframe.className = 'file-viewer-iframe';
+
+        // Build the URL but it won't be visible to users
+        const fileUrl = `${apiEndpoints.baseUrl}${apiEndpoints.viewFile}?path=${encodeURIComponent(filePath)}`;
+        iframe.src = fileUrl;
+
+        domElements.fileViewerBody.appendChild(iframe);
+
+        // Show modal
+        domElements.fileViewerModal.style.display = 'flex';
+        domElements.overlay.style.display = 'block';
+    }
+
+    /**
+     * Handle menu actions
+     */
     function handleMenuAction(action, itemId) {
-        const item = dynamicData.find(i => i.id == itemId);
+        const item = appState.fileList.find(i => i.id == itemId);
         let message = '';
 
         switch(action) {
             case 'open':
                 if (!item.file) {
-                    navigateToFolder(item.fileName, item.filePath);
-                    return;
+                    navigateToFolder(itemId);
                 } else {
+                    openFile(itemId);
                     message = `Opening "${item.fileName}"...`;
-                    openFileInBrowser(item.filePath);
                 }
                 break;
             case 'download':
-                downloadFile(`${item.filePath}`);
+                downloadFile(item.filePath, item.fileName);
                 message = `Downloading "${item.fileName}"...`;
                 break;
             case 'copy':
-                copyPath = item.filePath;
-                pasteEnabled = true;
-                pasteAction = 'copy';
+                setClipboard(item.filePath, 'copy');
                 message = `Copied "${item.fileName}" - ready to paste in a folder`;
-                // Re-render list to show paste option on folders
-                renderList(dynamicData);
+                renderFileList(); // Refresh to show paste options
                 break;
             case 'move':
-                movePath = item.filePath;
-                pasteEnabled = true;
-                pasteAction = 'move';
+                setClipboard(item.filePath, 'move');
                 message = `Ready to move "${item.fileName}" - select destination folder and paste`;
-                // Re-render list to show paste option on folders
-                renderList(dynamicData);
+                renderFileList(); // Refresh to show paste options
                 break;
             case 'paste':
-                if (pasteEnabled && !item.file) {
-                    if (pasteAction === 'copy') {
-                        message = `Pasting "${copyPath.split('/').pop()}" to "${item.fileName}" folder`;
-                        copyFile(copyPath,item.filePath)
-                        console.log(`Copying from: ${copyPath} to folder: ${item.filePath}`);
-                    } else if (pasteAction === 'move') {
-                        message = `Moving "${movePath.split('/').pop()}" to "${item.fileName}" folder`;
-                        moveFile(movePath,item.filePath)
-                        console.log(`Moving from: ${movePath} to folder: ${item.filePath}`);
-                    }
-                    // Reset paste state after operation
-                    pasteEnabled = false;
-                    pasteAction = "";
-                    copyPath = "";
-                    movePath = "";
-                    // Re-render list to hide paste option
-                    renderList(dynamicData);
+                if (appState.clipboard.isActive && !item.file) {
+                    handlePasteAction(item.filePath);
                 }
                 break;
             case 'rename':
@@ -731,154 +1388,236 @@
             case 'delete':
                 message = `Deleted "${item.fileName}"`;
                 // Remove from data array
-                const index = dynamicData.findIndex(i => i.id == itemId);
+                const index = appState.fileList.findIndex(i => i.id == itemId);
                 if (index !== -1) {
-                    dynamicData.splice(index, 1);
-                    renderList(dynamicData);
+                    appState.fileList.splice(index, 1);
+                    renderFileList();
                 }
                 break;
         }
 
-        // Show notification
         if (message) {
-        showNotification(message);
+            showNotification(message);
         }
 
-        // Close menu and overlay
-        document.querySelectorAll('.menu').forEach(menu => {
-            menu.style.display = 'none';
-        });
-        document.getElementById('overlay').style.display = 'none';
+        closeAllMenus();
     }
-    // Function to show rename modal
+
+    /**
+     * Set clipboard state for copy/move operations
+     */
+    function setClipboard(sourcePath, actionType) {
+        appState.clipboard.sourcePath = sourcePath;
+        appState.clipboard.isActive = true;
+        appState.clipboard.actionType = actionType;
+    }
+
+    /**
+     * Clear clipboard state
+     */
+    function clearClipboard() {
+        appState.clipboard.sourcePath = "";
+        appState.clipboard.isActive = false;
+        appState.clipboard.actionType = "";
+    }
+
+    /**
+     * Handle paste action
+     */
+    function handlePasteAction(destinationPath) {
+        const sourceFileName = appState.clipboard.sourcePath.split('/').pop();
+        const destinationFolderName = destinationPath.split('/').pop() || "Root";
+
+        if (appState.clipboard.actionType === 'copy') {
+            showNotification(`Pasting "${sourceFileName}" to "${destinationFolderName}" folder`);
+            copyFile(appState.clipboard.sourcePath, destinationPath);
+        } else if (appState.clipboard.actionType === 'move') {
+            showNotification(`Moving "${sourceFileName}" to "${destinationFolderName}" folder`);
+            moveFile(appState.clipboard.sourcePath, destinationPath);
+        }
+
+        clearClipboard();
+        renderFileList(); // Refresh to hide paste options
+    }
+
+    /**
+     * Copy a file
+     */
+    async function copyFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.copyFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Copy response:", data);
+            showNotification("File copied successfully!");
+
+        } catch (error) {
+            console.error("Error copying file:", error);
+            showNotification("Error copying file");
+        }
+    }
+
+    /**
+     * Move a file
+     */
+    async function moveFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.moveFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Move response:", data);
+            showNotification("File moved successfully!");
+
+            // Refresh the list after successful move
+            loadFilesForCurrentPath();
+
+        } catch (error) {
+            console.error("Error moving file:", error);
+            showNotification("Error moving file");
+        }
+    }
+
+    /**
+     * Rename a file
+     */
+    async function renameFile(sourcePath, destinationPath) {
+        try {
+            const response = await fetch(apiEndpoints.renameFile, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sPath: sourcePath,
+                    dPath: destinationPath
+                })
+            });
+
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const data = await response.json();
+            console.log("Rename response:", data);
+            showNotification("File renamed successfully!");
+
+            // Refresh the list after successful rename
+            loadFilesForCurrentPath();
+
+        } catch (error) {
+            console.error("Error renaming file:", error);
+            showNotification("Error renaming file");
+        }
+    }
+
+    /**
+     * Download a file using hidden iframe to mask URL
+     */
+    function downloadFile(filePath, fileName) {
+        // Create hidden iframe for download
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+
+        // Build the download URL (won't be visible to users)
+        const downloadUrl = `${apiEndpoints.baseUrl}${apiEndpoints.downloadFile}?filePath=${encodeURIComponent(filePath)}`;
+        iframe.src = downloadUrl;
+
+        document.body.appendChild(iframe);
+
+        // Remove iframe after download
+        setTimeout(() => {
+            if (document.body.contains(iframe)) {
+                document.body.removeChild(iframe);
+            }
+        }, 5000);
+
+        showNotification(`Downloading "${fileName}"...`);
+    }
+
+    /**
+     * Show the rename modal
+     */
     function showRenameModal(item) {
-        currentRenameItem = item;
-        const modal = document.getElementById('renameModal');
-        const input = document.getElementById('renameInput');
-        // Set current name as placeholder and value
-        input.value = item.fileName;
-        input.placeholder = item.fileName;
-        // Show modal and overlay
-        modal.style.display = 'block';
-        document.getElementById('overlay').style.display = 'block';
-        // Focus on input
-        input.focus();
-        input.select();
+        appState.renameItem = item;
+        domElements.renameInput.value = item.fileName;
+        domElements.renameInput.placeholder = item.fileName;
+        domElements.renameModal.style.display = 'block';
+        domElements.overlay.style.display = 'block';
+        domElements.renameInput.focus();
+        domElements.renameInput.select();
     }
-    // Function to handle rename confirmation
-    function confirmRename() {
-        const modal = document.getElementById('renameModal');
-        const input = document.getElementById('renameInput');
-        const newName = input.value.trim();
+
+    /**
+     * Handle rename confirmation
+     */
+    function handleRenameConfirm() {
+        const newName = domElements.renameInput.value.trim();
         if (!newName) {
             showNotification("Please enter a valid name");
             return;
         }
-        if (currentRenameItem) {
+
+        if (appState.renameItem) {
             // Calculate new path by replacing the last part of the path with new name
-            const oldPath = currentRenameItem.filePath;
+            const oldPath = appState.renameItem.filePath;
             const pathParts = oldPath.split('/');
             pathParts[pathParts.length - 1] = newName;
             const newPath = pathParts.join('/');
 
             renameFile(oldPath, newPath);
+
             // Update the item name in local data for immediate feedback
-            const itemIndex = dynamicData.findIndex(i => i.id == currentRenameItem.id);
+            const itemIndex = appState.fileList.findIndex(i => i.id == appState.renameItem.id);
             if (itemIndex !== -1) {
-                dynamicData[itemIndex].fileName = newName;
-                dynamicData[itemIndex].filePath = newPath;
+                appState.fileList[itemIndex].fileName = newName;
+                appState.fileList[itemIndex].filePath = newPath;
             }
         }
-        // Close modal
-        modal.style.display = 'none';
-        document.getElementById('overlay').style.display = 'none';
-        currentRenameItem = null;
-    }
-    // Function to cancel rename
-    function cancelRename() {
-        const modal = document.getElementById('renameModal');
-        modal.style.display = 'none';
-        document.getElementById('overlay').style.display = 'none';
-        currentRenameItem = null;
-    }
-    // Event listeners for rename modal
-    document.getElementById('renameConfirm').addEventListener('click', confirmRename);
-    document.getElementById('renameCancel').addEventListener('click', cancelRename);
-    // Allow Enter key to confirm rename
-    document.getElementById('renameInput').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            confirmRename();
-        }
-    });
 
-    function openFileInBrowser(filePath) {
-      const fileUrl = "http://10.250.125.119:8081" + "/file/viewfile?path=" + encodeURIComponent(filePath);
-      window.open(fileUrl, "_blank"); // Opens in new browser tab
+        closeRenameModal();
     }
 
-    function downloadFile(filePath) {
-        console.log("filePath: ", filePath)
-        const downloadUrl = "http://10.250.125.119:8081" + "/file/downloadfile?filePath=" + encodeURIComponent(filePath);
-        window.location.href = downloadUrl; // browser starts download
-
-        <!-- fetch(`/file/downloadfile?path=${encodeURIComponent(filePath)}`, { method: "POST" }) -->
-            <!-- .then(async response => { -->
-                <!-- if (!response.ok) throw new Error(`Server responded with ${response.status}`); -->
-
-                <!-- const contentType = response.headers.get("Content-Type"); -->
-
-                <!-- if (contentType && contentType.includes("application/json")) { -->
-                    <!-- const errorData = await response.json(); -->
-                    <!-- alert(`Error: ${errorData.message || "Download failed"}`); -->
-                    <!-- return; -->
-                <!-- } -->
-
-                <!-- // Server returned a file → handle normally -->
-                <!-- const disposition = response.headers.get("Content-Disposition"); -->
-                <!-- let fileName = filePath.split("/").pop(); -->
-                <!-- if (disposition && disposition.includes("filename=")) { -->
-                    <!-- const match = disposition.match(/filename="?([^"]+)"?/); -->
-                    <!-- if (match && match[1]) fileName = match[1]; -->
-                <!-- } -->
-
-                <!-- const blob = await response.blob(); -->
-                <!-- const url = window.URL.createObjectURL(blob); -->
-                <!-- const a = document.createElement("a"); -->
-                <!-- a.href = url; -->
-                <!-- a.download = fileName; -->
-                <!-- document.body.appendChild(a); -->
-                <!-- a.click(); -->
-                <!-- a.remove(); -->
-                <!-- window.URL.revokeObjectURL(url); -->
-            <!-- }) -->
-            <!-- .catch(err => console.error("Download error:", err)); -->
+    /**
+     * Handle rename cancellation
+     */
+    function handleRenameCancel() {
+        closeRenameModal();
     }
 
-    // Function to show notification
+    /**
+     * Close the rename modal
+     */
+    function closeRenameModal() {
+        domElements.renameModal.style.display = 'none';
+        domElements.overlay.style.display = 'none';
+        appState.renameItem = null;
+    }
+
+    /**
+     * Show a notification message
+     */
     function showNotification(message) {
-        const notification = document.getElementById('notification');
-        notification.textContent = message;
-        notification.style.display = 'block';
+        domElements.notification.textContent = message;
+        domElements.notification.style.display = 'block';
 
         setTimeout(() => {
-            notification.style.display = 'none';
+            domElements.notification.style.display = 'none';
         }, 3000);
     }
-
-    // Close menu when clicking outside
-    document.getElementById('overlay').addEventListener('click', function() {
-        document.querySelectorAll('.menu').forEach(menu => {
-            menu.style.display = 'none';
-        });
-        this.style.display = 'none';
-    });
-    // Close menu when scrolling
-    window.addEventListener('scroll', function() {
-        document.querySelectorAll('.menu').forEach(menu => {
-            menu.style.display = 'none';
-        });
-        document.getElementById('overlay').style.display = 'none';
-    });
 </script>
 </body>
 </html>

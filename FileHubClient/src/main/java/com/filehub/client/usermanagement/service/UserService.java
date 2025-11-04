@@ -3,11 +3,15 @@ package com.filehub.client.usermanagement.service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import com.filehub.client.audit.service.AuditService;
 import com.filehub.client.filemanagement.model.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import com.filehub.client.usermanagement.entity.UserEntity;
 import com.filehub.client.usermanagement.model.UserModel;
@@ -148,6 +152,17 @@ public class UserService {
         userRepo.save(userEntity);
 
         return ResponseEntity.ok().body(new ApiResponse<>(200,SUCCESS,"User have been "+msg));
+    }
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    public String getCurrentUser() {
+        return SecurityContextHolder.getContext().getAuthentication().getName();
+    }
+    public void getUserIP(String userEmail) {
+        String sql = "SELECT userip FROM user_ip_entity WHERE user_email = ?";
+        System.out.println(jdbcTemplate.queryForList(sql,userEmail));
     }
 
 }
